@@ -1,0 +1,447 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #00121b;
+    --bg-darker: #000812;
+    --card-bg: #071726;
+    --card-border: rgba(255,255,255,0.04);
+    --text: #e6f3fb;
+    --text-muted: #9bb0c2;
+    --primary: #00bcd4;
+    --accent: #46e6b8;
+    --danger: #ff6b6b;
+    --success: #4caf50;
+    --warning: #ffc107;
+    --surface: rgba(255,255,255,0.02);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(180deg, var(--bg-darker) 0%, var(--bg-dark) 70%);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    color: var(--text);
+}
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.calculator-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(0, 8, 20, 0.6);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(6px);
+}
+
+h1 {
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 0.5rem;
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.9rem;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: linear-gradient(135deg, rgba(7,23,38,0.8) 0%, rgba(15,30,48,0.8) 100%);
+    color: var(--text);
+    transition: all 0.25s ease;
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.1);
+}
+
+.form-group input.valid {
+    border-color: var(--success);
+}
+
+.form-group input.invalid {
+    border-color: var(--danger);
+}
+
+.error-message {
+    display: block;
+    color: var(--danger);
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+    min-height: 1.2rem;
+}
+
+.radio-group {
+    display: flex;
+    gap: 2rem;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-weight: normal;
+    color: var(--text);
+}
+
+.radio-label input {
+    width: auto;
+    transform: scale(1.2);
+    accent-color: var(--primary);
+}
+
+.btn-calculate {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(90deg, #004a70 0%, #0077a8 100%);
+    color: var(--text);
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-calculate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 122, 168, 0.4);
+}
+
+.result-section {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--card-border);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.result-section h2 {
+    color: var(--text);
+    margin-bottom: 1.5rem;
+}
+
+.imc-display {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.imc-value {
+    font-size: 4rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.imc-category {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 0.5rem;
+    color: var(--accent);
+}
+
+.imc-bar {
+    position: relative;
+    height: 60px;
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+}
+
+.bar-segment {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.bar-segment.bajo-peso {
+    background: #3498db;
+}
+
+.bar-segment.normal {
+    background: #2ecc71;
+}
+
+.bar-segment.sobrepeso {
+    background: #f39c12;
+}
+
+.bar-segment.obesidad {
+    background: #e74c3c;
+}
+
+.imc-indicator {
+    position: absolute;
+    top: -10px;
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 20px solid var(--primary);
+    transform: translateX(-15px);
+    transition: left 0.5s ease;
+}
+
+.imc-ranges {
+    background: var(--surface);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--card-border);
+}
+
+.imc-ranges h3 {
+    color: var(--text);
+    margin-bottom: 1rem;
+}
+
+.imc-ranges ul {
+    list-style: none;
+}
+
+.imc-ranges li {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+    color: var(--text-muted);
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 0.8rem;
+}
+
+.dot.bajo-peso { background: #3498db; }
+.dot.normal { background: #2ecc71; }
+.dot.sobrepeso { background: #f39c12; }
+.dot.obesidad { background: #e74c3c; }
+
+.recommendations {
+    background: rgba(70, 230, 184, 0.08);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+    border: 1px solid var(--card-border);
+}
+
+.recommendations h3 {
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+}
+
+.recommendations p {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.history-section {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--card-border);
+}
+
+.history-section h2 {
+    color: var(--text);
+    margin-bottom: 1rem;
+}
+
+#historyList {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#historyList::-webkit-scrollbar {
+    width: 6px;
+}
+
+#historyList::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#historyList::-webkit-scrollbar-thumb {
+    background: var(--card-border);
+    border-radius: 3px;
+}
+
+#historyList::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.history-item {
+    background: var(--surface);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--card-border);
+    transition: all 0.25s ease;
+}
+
+.history-item:hover {
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(255,255,255,0.08);
+}
+
+.history-info {
+    flex: 1;
+    color: var(--text-muted);
+}
+
+.history-imc {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.history-date {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.empty-history {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 2rem;
+}
+
+.btn-clear-history {
+    width: 100%;
+    padding: 0.8rem;
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.25s ease;
+}
+
+.btn-clear-history:hover {
+    background: var(--danger);
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .calculator-card {
+        padding: 1.5rem;
+    }
+    
+    .imc-value {
+        font-size: 3rem;
+    }
+    
+    .bar-segment {
+        font-size: 0.75rem;
+    }
+    
+    .toast {
+        max-width: 90vw;
+    }
+}
+
+/* TOAST NOTIFICATIONS */
+.toast-container {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 1200;
+}
+
+.toast {
+    background: rgba(7, 23, 38, 0.95);
+    border: 1px solid var(--card-border);
+    color: var(--text);
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 8px 24px rgba(0, 8, 20, 0.6);
+    max-width: 360px;
+    animation: slideInRight 0.22s ease;
+}
+
+.toast.success {
+    border-color: var(--success);
+}
+
+.toast.warning {
+    border-color: var(--danger);
+}
+
+.toast.hide {
+    animation: slideOutRight 0.22s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(120px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(120px);
+    }
+}
